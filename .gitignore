@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# env
+.env 
+
+# Data
+data/
+
+.ipynb_checkpoints/
+
+*.parquet
+
+# Airflow
+logs/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+# dbt: id local de cada usuario
+dbt/.user.yml

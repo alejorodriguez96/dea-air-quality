@@ -1,0 +1,50 @@
+[project]
+name = "air-quality"
+version = "0.1.0"
+description = "Pipeline diario de calidad del aire de Cataluña"
+readme = "README.md"
+authors = [
+    { name = "RodrigoM10", email = "rodrigom10.w@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1",
+    "psycopg2-binary>=2.9.13",
+    "pyarrow>=25",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.0",
+    "sqlalchemy-redshift>=1.0.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "mypy>=2.4.1",
+    "pandas-stubs>=3.1.2.261202",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "ruff>=0.17.6",
+    "types-requests>=2.33.0.20261030",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+disallow_untyped_defs = true
+
+[project.scripts]
+air-quality-extract = "air_quality.extract:main"
+air-quality-transform = "air_quality.transform:main"
+air-quality-load = "air_quality.load:main"
